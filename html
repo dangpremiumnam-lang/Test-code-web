@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng.test.code.html web // TERMINAL</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+        :root {
+            --bg-void: #030706;
+            --bg-panel: #070d0b;
+            --bg-surface: #0b1411;
+            --neon-green: #00ff41;
+            --neon-green-dim: rgba(0, 255, 65, 0.15);
+            --neon-green-glow: rgba(0, 255, 65, 0.45);
+            --neon-cyan: #00f3ff;
+            --neon-red: #ff2a55;
+            --text-main: #d1fae5;
+            --text-muted: #4b7a65;
+            --border-color: #133326;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'JetBrains Mono', Consolas, Monaco, monospace;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Hiệu ứng lưới quét màn hình Hacker tinh tế */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15) 0px,
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Thanh tiêu đề phong cách dòng lệnh */
+        header {
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.12);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green-glow);
+        }
+
+        .brand-prefix {
+            color: var(--neon-cyan);
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 9px;
+            height: 1.1em;
+            background-color: var(--neon-green);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .domain-info {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--bg-void);
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .domain-info strong {
+            color: var(--neon-cyan);
+            text-transform: none;
+            font-weight: 700;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Hệ thống nút bấm góc cạnh chuẩn Hacker (Không emoji, không icon) */
+        button, .file-upload-btn {
+            background-color: var(--bg-surface);
+            color: var(--neon-green);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 2px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+
+        button:hover, .file-upload-btn:hover {
+            background-color: var(--neon-green-dim);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 12px var(--neon-green-glow);
+            color: #ffffff;
+        }
+
+        button:active, .file-upload-btn:active {
+            transform: scale(0.97);
+        }
+
+        button.execute {
+            background-color: var(--neon-green);
+            border-color: var(--neon-green);
+            color: #020804;
+            box-shadow: 0 0 15px var(--neon-green-glow);
+        }
+
+        button.execute:hover {
+            background-color: #39ff14;
+            box-shadow: 0 0 22px rgba(57, 255, 20, 0.8);
+            color: #000000;
+        }
+
+        button.export {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        button.export:hover {
+            background-color: rgba(0, 243, 255, 0.15);
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.45);
+            color: #ffffff;
+        }
+
+        button.purge {
+            border-color: rgba(255, 42, 85, 0.4);
+            color: var(--neon-red);
+        }
+
+        button.purge:hover {
+            background-color: rgba(255, 42, 85, 0.15);
+            border-color: var(--neon-red);
+            box-shadow: 0 0 14px rgba(255, 42, 85, 0.45);
+            color: #ffffff;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* Khu vực làm việc chia đôi */
+        main {
+            flex: 1;
+            display: flex;
+            height: calc(100vh - 60px);
+            position: relative;
+        }
+
+        .editor-pane {
+            width: 46%;
+            min-width: 320px;
+            background-color: var(--bg-void);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-pane.hidden {
+            display: none;
+        }
+
+        .pane-header {
+            background-color: var(--bg-panel);
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pane-header span b {
+            color: var(--neon-green);
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            background-color: #020504;
+            color: #00ff41;
+            border: none;
+            padding: 18px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            tab-size: 4;
+            caret-color: var(--neon-cyan);
+        }
+
+        textarea::selection {
+            background: var(--neon-green);
+            color: #000000;
+        }
+
+        textarea::placeholder {
+            color: #1f4736;
+        }
+
+        /* Thanh cuộn ngầu */
+        textarea::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #020504;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #133326;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+
+        /* Khung hiển thị kết quả */
+        .preview-pane {
+            flex: 1;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .preview-header {
+            background-color: var(--bg-panel);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #statusText {
+            color: var(--neon-cyan);
+            font-weight: 700;
+        }
+
+        iframe {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: #ffffff;
+        }
+
+        /* Thông báo hệ thống góc dưới */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--bg-panel);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            border-left: 4px solid var(--neon-green);
+            padding: 10px 18px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.25);
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: all 0.2s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Màn hình kéo thả file */
+        .drop-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(3, 7, 6, 0.94);
+            border: 2px dashed var(--neon-green);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            color: var(--neon-green);
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px var(--neon-green-glow);
+            z-index: 50;
+        }
+
+        .drop-overlay.active {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            .editor-pane {
+                width: 100%;
+                height: 45%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="brand-prefix">ROOT@SYS:~#</span>
+            <span>Đăng.test.code.html web</span>
+            <span class="cursor-blink"></span>
+        </div>
+
+        <div class="domain-info" title="Tên miền thực tế đang chạy mã nguồn">
+            <span>HOST_ORIGIN:</span>
+            <strong id="currentDomain">INITIALIZING...</strong>
+        </div>
+
+        <div class="controls">
+            <label class="file-upload-btn" title="Nạp tệp .html từ ổ cứng">
+                [ IMPORT_FILE ]
+                <input type="file" id="fileInput" accept=".html,.htm">
+            </label>
+
+            <button class="execute" id="runBtn" title="Thực thi mã nguồn ngay (Ctrl + Enter)">
+                [ EXECUTE ]
+            </button>
+
+            <button id="toggleEditorBtn" title="Chuyển đổi chế độ toàn màn hình">
+                [ MAXIMIZE_VIEW ]
+            </button>
+
+            <button class="export" id="downloadBtn" title="Xuất tệp index.html về máy">
+                [ EXPORT_HTML ]
+            </button>
+
+            <button class="purge" id="clearBtn" title="Xóa sạch bộ nhớ đệm và mã nguồn">
+                [ PURGE ]
+            </button>
+        </div>
+    </header>
+
+    <main id="workspace">
+        <div class="drop-overlay" id="dropOverlay">
+            <div>&gt;&gt; DROP .HTML PAYLOAD TO INJECT &lt;&lt;</div>
+        </div>
+
+        <section class="editor-pane" id="editorPane">
+            <div class="pane-header">
+                <span id="fileNameLabel">TARGET: BUFFER_MEMORY</span>
+                <span>SHORTCUT: <b>CTRL + ENTER</b></span>
+            </div>
+            <textarea id="codeInput" spellcheck="false" placeholder="// Dán mã nguồn HTML vào đây hoặc bấm [ IMPORT_FILE ] / kéo thả tệp từ máy tính vào..."></textarea>
+        </section>
+
+        <section class="preview-pane">
+            <div class="preview-header">
+                <span>SANDBOX_RUNTIME // SAME-ORIGIN ENVIRONMENT</span>
+                <span id="statusText">SYSTEM_READY</span>
+            </div>
+            <iframe id="previewFrame" title="Sandbox Runtime"></iframe>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const codeInput = document.getElementById('codeInput');
+        const fileInput = document.getElementById('fileInput');
+        const previewFrame = document.getElementById('previewFrame');
+        const runBtn = document.getElementById('runBtn');
+        const toggleEditorBtn = document.getElementById('toggleEditorBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const editorPane = document.getElementById('editorPane');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const currentDomain = document.getElementById('currentDomain');
+        const statusText = document.getElementById('statusText');
+        const toast = document.getElementById('toast');
+        const workspace = document.getElementById('workspace');
+        const dropOverlay = document.getElementById('dropOverlay');
+
+        currentDomain.textContent = window.location.origin;
+
+        function showToast(message) {
+            toast.textContent = `> ${message}`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function runCode() {
+            const htmlCode = codeInput.value;
+            
+            try {
+                localStorage.setItem('dang_test_code_cache', htmlCode);
+            } catch (e) {}
+
+            const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write(htmlCode);
+            iframeDoc.close();
+
+            const now = new Date().toLocaleTimeString('vi-VN');
+            statusText.textContent = `EXECUTED // ${now}`;
+            showToast('PAYLOAD EXECUTED SUCCESSFULLY');
+        }
+
+        fileInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (!file) return;
+            loadHtmlFile(file);
+            fileInput.value = '';
+        });
+
+        function loadHtmlFile(file) {
+            if (!file.name.endsWith('.html') && !file.name.endsWith('.htm')) {
+                showToast('ERROR: INVALID FILE EXTENSION (.HTML REQUIRED)');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                codeInput.value = e.target.result;
+                fileNameLabel.textContent = `TARGET: ${file.name.toUpperCase()}`;
+                runCode();
+            };
+            reader.readAsText(file);
+        }
+
+        workspace.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropOverlay.classList.add('active');
+        });
+
+        workspace.addEventListener('dragleave', (e) => {
+            if (e.target === dropOverlay) {
+                dropOverlay.classList.remove('active');
+            }
+        });
+
+        workspace.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropOverlay.classList.remove('active');
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                loadHtmlFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        runBtn.addEventListener('click', runCode);
+
+        codeInput.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                runCode();
+            }
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = codeInput.selectionStart;
+                const end = codeInput.selectionEnd;
+                codeInput.value = codeInput.value.substring(0, start) + "    " + codeInput.value.substring(end);
+                codeInput.selectionStart = codeInput.selectionEnd = start + 4;
+            }
+        });
+
+        toggleEditorBtn.addEventListener('click', () => {
+            editorPane.classList.toggle('hidden');
+            if (editorPane.classList.contains('hidden')) {
+                toggleEditorBtn.textContent = '[ SHOW_TERMINAL ]';
+            } else {
+                toggleEditorBtn.textContent = '[ MAXIMIZE_VIEW ]';
+            }
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const content = codeInput.value;
+            if (!content.trim()) {
+                showToast('ERROR: BUFFER EMPTY');
+                return;
+            }
+            const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('EXPORTED: INDEX.HTML');
+        });
+
+        clearBtn.addEventListener('click', () => {
+            codeInput.value = '';
+            fileNameLabel.textContent = 'TARGET: BUFFER_MEMORY';
+            localStorage.removeItem('dang_test_code_cache');
+            const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write('');
+            iframeDoc.close();
+            statusText.textContent = 'MEMORY_PURGED';
+            showToast('SYSTEM BUFFER PURGED');
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedCode = localStorage.getItem('dang_test_code_cache');
+            if (savedCode && savedCode.trim() !== '') {
+                codeInput.value = savedCode;
+                runCode();
+            } else {
+                codeInput.value = `<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #030706;
+            color: #00ff41;
+        }
+        .terminal-box {
+            background: #070d0b;
+            padding: 32px;
+            border: 1px solid #00ff41;
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.2);
+            max-width: 480px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #00f3ff;
+            letter-spacing: 1px;
+            font-size: 1.2rem;
+        }
+        p {
+            color: #a7f3d0;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        .tag {
+            display: inline-block;
+            border: 1px solid #00ff41;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="terminal-box">
+        <div class="tag">STATUS: ONLINE</div>
+        <h2>&gt; Đăng.test.code.html web</h2>
+        <p>Hệ thống Sandbox đã kích hoạt. Dán trực tiếp mã nguồn HTML vào khung bên trái hoặc bấm <b>[ IMPORT_FILE ]</b> để nạp tệp từ máy tính và kiểm thử trên tên miền thực.</p>
+    </div>
+</body>
+</html>`;
+                runCode();
+            }
+        });
+    </script>
+</body>
+</html>
